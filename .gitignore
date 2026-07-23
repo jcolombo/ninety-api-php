@@ -1,0 +1,18 @@
+/vendor/
+/composer.lock
+
+# Local env / secrets — never commit tokens
+.env
+.env.*
+*.local.php
+default.ninety.config.json
+/tests/validation-results.log
+
+# AI scratch notes
+/CLAUDEPLAN.md
+/CODEXNOTES.md
+/GEMININOTES.md
+
+# OS / editor
+.DS_Store
+.idea/
