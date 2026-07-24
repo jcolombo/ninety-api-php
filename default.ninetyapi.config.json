@@ -1,0 +1,21 @@
+{
+    "connection": {
+        "url": "https://api.public.ninety.io/v1/",
+        "defaultName": null,
+        "verify": true,
+        "timeout": 30
+    },
+    "path": {
+        "cache": null,
+        "logs": null
+    },
+    "enabled": {
+        "cache": false,
+        "logging": false
+    },
+    "log": {
+        "connections": false,
+        "requests": true
+    },
+    "devMode": false
+}

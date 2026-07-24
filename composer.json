@@ -1,27 +1,35 @@
 {
   "name": "jcolombo/ninety-api-php",
-  "description": "PHP SDK / API client for the Ninety.io public API",
+  "description": "PHP SDK / API client for the Ninety.io (EOS) public API",
   "type": "library",
   "license": "MIT",
   "homepage": "https://github.com/jcolombo/ninety-api-php",
   "authors": [
     {
       "name": "Joel Colombo",
-      "email": "jc-dev@360psg.com"
+      "email": "jc-dev@360psg.com",
+      "homepage": "https://360psg.com"
     }
   ],
+  "support": {
+    "issues": "https://github.com/jcolombo/ninety-api-php/issues",
+    "source": "https://github.com/jcolombo/ninety-api-php"
+  },
   "keywords": [
     "ninety",
     "ninety.io",
     "eos",
     "entrepreneurial operating system",
     "api",
-    "sdk"
+    "sdk",
+    "rest",
+    "php"
   ],
   "require": {
     "php": ">=8.1",
     "ext-json": "*",
-    "guzzlehttp/guzzle": "^7.8"
+    "guzzlehttp/guzzle": "^7.8",
+    "adbario/php-dot-notation": "^3.3"
   },
   "require-dev": {
     "phpunit/phpunit": "^10.5"
