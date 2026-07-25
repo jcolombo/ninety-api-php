@@ -1,12 +1,22 @@
+# Dependencies
 /vendor/
 /composer.lock
+
+# Test / build artifacts
+/.phpunit.cache/
+/tests/validation-results.log
 
 # Local env / secrets — never commit tokens
 .env
 .env.*
 *.local.php
-default.ninety.config.json
-/tests/validation-results.log
+/ninetyapi.config.json
+ninetyapi.config.*.json
+*.config.local.json
+
+# Runtime output (if pointed inside the package)
+/cache/
+/logs/
 
 # AI scratch notes
 /CLAUDEPLAN.md
@@ -15,4 +25,11 @@ default.ninety.config.json
 
 # OS / editor
 .DS_Store
+Thumbs.db
 .idea/
+.vscode/
+*.swp
+*~
+
+# AI scratch notes / audit artifacts
+/.audit-*

@@ -53,9 +53,29 @@ class Configuration
         $instance = self::getInstance();
         $contents = file_get_contents($path);
         $overrideData = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
-        $merged = array_replace_recursive($instance->data->all(), $overrideData);
+        $merged = self::merge($instance->data->all(), $overrideData);
         $instance->data = new Dot($merged);
         $instance->paths[] = $path;
+    }
+
+    /**
+     * Recursive config merge where LIST values REPLACE (a shorter override
+     * list fully wins — no stale trailing elements from the default), while
+     * associative maps merge key-by-key.
+     */
+    private static function merge(array $base, array $override): array
+    {
+        foreach ($override as $key => $value) {
+            $baseValue = $base[$key] ?? null;
+            if (is_array($value) && is_array($baseValue)
+                && !array_is_list($value) && !array_is_list($baseValue)
+            ) {
+                $base[$key] = self::merge($baseValue, $value);
+            } else {
+                $base[$key] = $value;
+            }
+        }
+        return $base;
     }
 
     /**

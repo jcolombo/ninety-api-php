@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+# Ninety PHP SDK — live smoke runner (read-only).
+#
+# Exercises every read endpoint against the REAL Ninety API. Gated on a token:
+#   - env NINETY_ACCESS_TOKEN, or
+#   - testing.token in an untracked ./ninetyapi.config.json at the package root
+# Skips cleanly (exit 0) when no token is configured — safe to keep in CI.
+#
+# Usage: ./tests/validate [--verbose]
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PHP_BIN="${PHP_BIN:-php}"
+
+exec "$PHP_BIN" "$SCRIPT_DIR/validate.php" "$@"

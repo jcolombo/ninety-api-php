@@ -1,7 +1,6 @@
 {
     "connection": {
         "url": "https://api.public.ninety.io/v1/",
-        "defaultName": null,
         "verify": true,
         "timeout": 30
     },
@@ -13,9 +12,111 @@
         "cache": false,
         "logging": false
     },
+    "cache": {
+        "lifespan": 300,
+        "queryPosts": false
+    },
+    "rateLimit": {
+        "enabled": true,
+        "minDelayMs": 50,
+        "safetyBuffer": 1,
+        "maxRetries": 3,
+        "retryDelayMs": 2000,
+        "maxRetryAfterSeconds": 120,
+        "perMinute": 1200,
+        "perHour": 30000
+    },
     "log": {
         "connections": false,
         "requests": true
     },
-    "devMode": false
+    "devMode": false,
+    "testing": {
+        "token": null
+    },
+    "error": {
+        "enabled": true,
+        "handlers": {
+            "notice": ["log"],
+            "warn": ["log"],
+            "fatal": ["log", "echo"]
+        },
+        "logFilename": "ninety.log",
+        "triggerPhpErrors": false
+    },
+    "classMap": {
+        "defaultCollection": "Jcolombo\\NinetyApiPhp\\Entity\\Collection\\EntityCollection",
+        "entity": {
+            "issue": {
+                "type": "resource",
+                "resource": "Jcolombo\\NinetyApiPhp\\Entity\\Resource\\Issue",
+                "collectionKey": "issues"
+            },
+            "issues": {
+                "type": "collection",
+                "resourceKey": "issue",
+                "collection": "Jcolombo\\NinetyApiPhp\\Entity\\Collection\\IssueCollection"
+            },
+            "todo": {
+                "type": "resource",
+                "resource": "Jcolombo\\NinetyApiPhp\\Entity\\Resource\\Todo",
+                "collectionKey": "todos"
+            },
+            "todos": {
+                "type": "collection",
+                "resourceKey": "todo",
+                "collection": "Jcolombo\\NinetyApiPhp\\Entity\\Collection\\TodoCollection"
+            },
+            "rock": {
+                "type": "resource",
+                "resource": "Jcolombo\\NinetyApiPhp\\Entity\\Resource\\Rock",
+                "collectionKey": "rocks"
+            },
+            "rocks": {
+                "type": "collection",
+                "resourceKey": "rock",
+                "collection": "Jcolombo\\NinetyApiPhp\\Entity\\Collection\\RockCollection"
+            },
+            "milestone": {
+                "type": "resource",
+                "resource": "Jcolombo\\NinetyApiPhp\\Entity\\Resource\\Milestone",
+                "collectionKey": null
+            },
+            "kpi": {
+                "type": "resource",
+                "resource": "Jcolombo\\NinetyApiPhp\\Entity\\Resource\\Kpi",
+                "collectionKey": "kpis"
+            },
+            "kpis": {
+                "type": "collection",
+                "resourceKey": "kpi",
+                "collection": "Jcolombo\\NinetyApiPhp\\Entity\\Collection\\KpiCollection"
+            },
+            "team": {
+                "type": "resource",
+                "resource": "Jcolombo\\NinetyApiPhp\\Entity\\Resource\\Team",
+                "collectionKey": "teams"
+            },
+            "teams": {
+                "type": "collection",
+                "resourceKey": "team",
+                "collection": "Jcolombo\\NinetyApiPhp\\Entity\\Collection\\TeamCollection"
+            },
+            "user": {
+                "type": "resource",
+                "resource": "Jcolombo\\NinetyApiPhp\\Entity\\Resource\\User",
+                "collectionKey": null
+            },
+            "score": {
+                "type": "resource",
+                "resource": "Jcolombo\\NinetyApiPhp\\Entity\\Resource\\Score",
+                "collectionKey": null
+            },
+            "note": {
+                "type": "resource",
+                "resource": "Jcolombo\\NinetyApiPhp\\Entity\\Resource\\Note",
+                "collectionKey": null
+            }
+        }
+    }
 }
